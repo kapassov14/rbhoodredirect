@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model TrackingClick {
+  id               Int       @id @default(autoincrement())
+  clickId          String    @unique
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  utmContent       String?
+  campaignId       String?
+  adsetId          String?
+  adId             String?
+  placement        String?
+  fbclid           String?
+  ip               String?
+  userAgent        String?
+  referrer         String?
+  createdAt        DateTime  @default(now())
+  redirectedAt     DateTime?
+  botStartedAt     DateTime?
+  telegramUserId   String?
+  telegramUsername String?
+  firstName        String?
+  lastName         String?
+
+  @@index([clickId])
+  @@index([telegramUserId])
+  @@index([campaignId])
+  @@index([adsetId])
+  @@index([adId])
+  @@index([utmCampaign])
+  @@index([utmContent])
+  @@index([createdAt])
+  @@index([botStartedAt])
+}
